@@ -1,0 +1,186 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+.hearts::before {
+    content: "💖 💕 💘 💗 💓 💞";
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    animation: float 8s linear infinite;
+    font-size: 36px;
+    opacity: 0.25;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100vh); }
+}
+
+/* SIDE TEXT */
+.side {
+    position: absolute;
+    width: 220px;
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.side.left {
+    left: 40px;
+    top: 40%;
+    text-align: left;
+}
+
+.side.right {
+    right: 40px;
+    top: 40%;
+    text-align: right;
+}
+
+/* MAIN CARD */
+.card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: pop 0.8s ease;
+    z-index: 2;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* NAME */
+.name {
+    font-size: 28px;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+/* QUESTION */
+#question {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* BUTTON AREA */
+.btn-area {
+    position: relative;
+    height: 90px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: #ddd;
+    position: absolute;
+}
+
+/* RESPONSE */
+#response {
+    margin-top: 25px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* =========================
+   MOBILE RESPONSIVE FIX
+   ========================= */
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    /* Hide side text */
+    .side {
+        display: none !important;
+    }
+
+    /* Card full & centered */
+    .card {
+        width: 100%;
+        max-width: 320px;
+        margin-top: 80px;
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .name {
+        font-size: 24px;
+    }
+
+    #question {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .btn-area {
+        height: 110px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    #noBtn {
+        position: relative;
+        margin-top: 10px;
+    }
+
+    #response {
+        font-size: 18px;
+    }
+}
